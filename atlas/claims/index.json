@@ -1,0 +1,56 @@
+{
+  "version": "1.0",
+  "entities": {
+    "concept:growth-capital": [
+      "claim:private-capital-includes-growth-capital-reviewed"
+    ],
+    "concept:private-capital": [
+      "claim:private-capital-boundaries-vary-reviewed",
+      "claim:private-capital-includes-growth-capital-reviewed",
+      "claim:private-capital-includes-private-credit-reviewed",
+      "claim:private-capital-includes-private-equity-reviewed",
+      "claim:private-capital-includes-real-assets-reviewed",
+      "claim:private-capital-includes-venture-capital-reviewed",
+      "claim:private-capital-private-access-reviewed"
+    ],
+    "concept:private-capital-classification": [
+      "claim:private-capital-boundaries-vary-reviewed"
+    ],
+    "concept:private-credit": [
+      "claim:private-capital-includes-private-credit-reviewed",
+      "claim:private-credit-and-private-equity-linked-reviewed"
+    ],
+    "concept:private-equity": [
+      "claim:private-capital-includes-private-equity-reviewed",
+      "claim:private-credit-and-private-equity-linked-reviewed"
+    ],
+    "concept:private-market-access": [
+      "claim:private-capital-private-access-reviewed"
+    ],
+    "concept:real-assets": [
+      "claim:private-capital-includes-real-assets-reviewed"
+    ],
+    "concept:venture-capital": [
+      "claim:private-capital-includes-venture-capital-reviewed"
+    ],
+    "organization:achareh": [],
+    "organization:amin-investment-bank": [
+      "claim:ali-sanginian-ceo-amin-investment-bank-observed-1395"
+    ],
+    "organization:kian-financial-group": [],
+    "person:ali-sanginian": [
+      "claim:ali-sanginian-ceo-amin-investment-bank-observed-1395"
+    ]
+  },
+  "claims": {
+    "claim:ali-sanginian-ceo-amin-investment-bank-observed-1395": "stage-5-reviewed.json",
+    "claim:private-capital-boundaries-vary-reviewed": "stage-5-reviewed.json",
+    "claim:private-capital-includes-growth-capital-reviewed": "stage-5-reviewed.json",
+    "claim:private-capital-includes-private-credit-reviewed": "stage-5-reviewed.json",
+    "claim:private-capital-includes-private-equity-reviewed": "stage-5-reviewed.json",
+    "claim:private-capital-includes-real-assets-reviewed": "stage-5-reviewed.json",
+    "claim:private-capital-includes-venture-capital-reviewed": "stage-5-reviewed.json",
+    "claim:private-capital-private-access-reviewed": "stage-5-reviewed.json",
+    "claim:private-credit-and-private-equity-linked-reviewed": "stage-5-reviewed.json"
+  }
+}
