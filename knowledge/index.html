@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="icon" type="image/x-icon" href="../assets/favicon_io/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon_io/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon_io/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="../assets/favicon_io/apple-touch-icon.png">
+  <link rel="manifest" href="../assets/favicon_io/site.webmanifest">
+
+  <link rel="stylesheet" href="../css/style.css">
+
+  <title>دانش | XSYN</title>
+
+  <style>
+
+    /* =========================================================
+       KNOWLEDGE PAGE
+       ========================================================= */
+
+    .hero {
+      padding: 82px 0 68px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero h1 {
+      max-width: 780px;
+    
+      font-size: clamp(40px, 4.8vw, 62px);
+      line-height: 1.42;
+    
+      letter-spacing: -1px;
+    
+      margin-bottom: 22px;
+    }
+
+    .hero p {
+      max-width: 720px;
+    
+      color: var(--text-soft);
+    
+      font-size: 17px;
+      line-height: 2;
+    }
+
+
+    /* =========================================================
+       KNOWLEDGE TOPICS
+       ========================================================= */
+
+    .knowledge-section {
+      padding: 85px 0 110px;
+    }
+
+    .section-heading {
+      max-width: 720px;
+      margin-bottom: 48px;
+    }
+
+    .section-heading h2 {
+      font-size: 32px;
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    .section-heading p {
+      color: var(--text-muted);
+      font-size: 16px;
+      line-height: 2;
+    }
+
+
+    .knowledge-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+
+    .knowledge-card {
+      position: relative;
+
+      min-height: 240px;
+
+      padding: 32px;
+
+      background:
+        linear-gradient(
+          145deg,
+          rgba(255,255,255,.035),
+          rgba(255,255,255,.012)
+        ),
+        var(--surface);
+
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+
+      overflow: hidden;
+
+      transition:
+        transform .25s ease,
+        border-color .25s ease;
+    }
+
+
+    .knowledge-card::after {
+      content: "";
+
+      position: absolute;
+
+      width: 180px;
+      height: 180px;
+
+      left: -80px;
+      bottom: -100px;
+
+      border-radius: 50%;
+
+      background: rgba(22,156,255,.10);
+
+      filter: blur(22px);
+    }
+
+
+    .knowledge-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-blue);
+    }
+
+
+    .knowledge-number {
+      direction: ltr;
+
+      color: var(--blue-bright);
+
+      font-size: 12px;
+      letter-spacing: 2px;
+
+      margin-bottom: 28px;
+    }
+
+
+    .knowledge-card h3 {
+      font-size: 23px;
+      line-height: 1.5;
+
+      margin-bottom: 12px;
+    }
+
+
+    .knowledge-card p {
+      max-width: 520px;
+
+      color: var(--text-muted);
+
+      font-size: 15px;
+      line-height: 2;
+    }
+
+
+    /* =========================================================
+       KNOWLEDGE PRINCIPLE
+       ========================================================= */
+
+    .knowledge-principle {
+      padding: 0 0 110px;
+    }
+
+
+    .principle-box {
+      position: relative;
+
+      padding: 50px;
+
+      border: 1px solid var(--border-blue);
+      border-radius: 22px;
+
+      background:
+        radial-gradient(
+          circle at 85% 20%,
+          rgba(22,156,255,.09),
+          transparent 35%
+        ),
+        var(--surface);
+
+      overflow: hidden;
+    }
+
+
+    .principle-content {
+      position: relative;
+      z-index: 2;
+
+      max-width: 720px;
+    }
+
+
+    .principle-content h2 {
+      font-size: 34px;
+      line-height: 1.5;
+
+      margin: 14px 0;
+    }
+
+
+    .principle-content p {
+      color: var(--text-soft);
+
+      font-size: 16px;
+      line-height: 2;
+
+      max-width: 680px;
+    }
+
+
+    .principle-line {
+      position: absolute;
+
+      width: 420px;
+      height: 420px;
+
+      right: -190px;
+      top: -180px;
+
+      border: 1px solid rgba(57,180,255,.13);
+
+      border-radius: 50%;
+    }
+
+
+    .principle-line::before {
+      content: "";
+
+      position: absolute;
+
+      inset: 45px;
+
+      border: 1px solid rgba(57,180,255,.09);
+
+      border-radius: 50%;
+    }
+
+
+    .principle-line::after {
+      content: "";
+
+      position: absolute;
+
+      inset: 95px;
+
+      border: 1px solid rgba(57,180,255,.07);
+
+      border-radius: 50%;
+    }
+
+
+    /* =========================================================
+       RESPONSIVE
+       ========================================================= */
+
+    @media (max-width: 760px) {
+
+      .hero {
+        padding: 72px 0 60px;
+      }
+
+
+      .hero h1 {
+        font-size: clamp(36px, 10vw, 48px);
+        line-height: 1.45;
+        letter-spacing: -1px;
+      }
+
+
+      .hero p {
+        font-size: 16px;
+        line-height: 2.1;
+      }
+
+
+      .knowledge-section {
+        padding: 65px 0 80px;
+      }
+
+
+      .section-heading {
+        margin-bottom: 35px;
+      }
+
+
+      .section-heading h2 {
+        font-size: 30px;
+      }
+
+
+      .section-heading p {
+        font-size: 15px;
+      }
+
+
+      .knowledge-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+
+      .knowledge-card {
+        min-height: auto;
+        padding: 26px;
+      }
+
+
+      .knowledge-card h3 {
+        font-size: 21px;
+      }
+
+
+      .knowledge-card p {
+        font-size: 15px;
+      }
+
+
+      .knowledge-principle {
+        padding-bottom: 80px;
+      }
+
+
+      .principle-box {
+        padding: 35px 25px;
+      }
+
+
+      .principle-content h2 {
+        font-size: 28px;
+      }
+
+
+      .principle-content p {
+        font-size: 15px;
+      }
+
+
+      .principle-line {
+        width: 260px;
+        height: 260px;
+
+        right: -150px;
+        top: -100px;
+      }
+
+    }
+
+  </style>
+
+  <link rel="stylesheet" href="../css/member-nav.css">
+  <script defer src="../assets/vendor/supabase-js-2.118.0.js"></script>
+  <script type="module" src="../js/member-nav.mjs"></script>
+</head>
+
+
+<body>
+
+<header>
+
+  <div class="container">
+
+    <nav class="nav">
+
+      <a class="brand" href="../index.html" aria-label="XSYN">
+
+        <img
+          class="brand-logo"
+          src="../assets/xsyn-logo.png"
+          alt="XSYN"
+        />
+
+      </a>
+
+
+      <div class="nav-links">
+        <a
+          class="nav-link"
+          href="../index.html"
+        >
+          خانه
+        </a>
+        <div class="nav-item">
+
+          <a class="nav-link" href="../solutions/index.html">
+            راهکارها
+            <span class="arrow">⌄</span>
+          </a>
+
+
+          <div class="dropdown">
+
+            <a href="../solutions/index.html">
+              <strong>تحول دیجیتال</strong>
+              <span>DIGITAL TRANSFORMATION</span>
+            </a>
+
+            <a href="../solutions/index.html">
+              <strong>هوش مصنوعی و داده</strong>
+              <span>AI & DATA INTELLIGENCE</span>
+            </a>
+
+            <a href="../solutions/index.html">
+              <strong>داشبورد و عملکرد</strong>
+              <span>PERFORMANCE & DASHBOARDS</span>
+            </a>
+
+            <a href="../solutions/index.html">
+              <strong>ERP و سیستم‌های سازمانی</strong>
+              <span>ERP & BUSINESS SYSTEMS</span>
+            </a>
+
+            <a href="../solutions/index.html">
+              <strong>شبیه‌سازی و Digital Twin</strong>
+              <span>SIMULATION & DIGITAL TWIN</span>
+            </a>
+
+            <a href="../solutions/index.html">
+              <strong>اتصال‌پذیری صنعتی</strong>
+              <span>INDUSTRIAL CONNECTIVITY</span>
+            </a>
+
+            <a href="../solutions/index.html">
+              <strong>سازمان و منابع انسانی</strong>
+              <span>ORGANIZATION & PEOPLE</span>
+            </a>
+
+          </div>
+
+        </div>
+
+
+        <div class="nav-item">
+
+          <a class="nav-link" href="../experts/index.html">
+            متخصصین
+            <span class="arrow">⌄</span>
+          </a>
+
+
+          <div class="dropdown">
+
+            <a href="../experts/index.html">
+              <strong>شبکه متخصصین</strong>
+              <span>EXPERT NETWORK</span>
+            </a>
+
+            <a href="../experts/index.html">
+              <strong>حوزه‌های تخصص</strong>
+              <span>EXPERTISE AREAS</span>
+            </a>
+
+            <a href="../experts/index.html">
+              <strong>عضویت در شبکه</strong>
+              <span>JOIN THE NETWORK</span>
+            </a>
+
+          </div>
+
+        </div>
+
+
+        <div class="nav-item">
+
+          <a
+            class="nav-link active"
+            href="../knowledge/index.html"
+          >
+            دانش
+            <span class="arrow">⌄</span>
+          </a>
+
+
+          <div class="dropdown">
+
+            <a href="../knowledge/index.html">
+              <strong>مقالات و بینش</strong>
+              <span>ARTICLES & INSIGHTS</span>
+            </a>
+
+            <a href="../knowledge/index.html">
+              <strong>مطالعات موردی</strong>
+              <span>CASE STUDIES</span>
+            </a>
+
+            <a href="../knowledge/index.html">
+              <strong>کتابخانه مسئله</strong>
+              <span>PROBLEM LIBRARY</span>
+            </a>
+
+            <a href="../knowledge/index.html">
+              <strong>فناوری و کشف</strong>
+              <span>TECHNOLOGY DISCOVERY</span>
+            </a>
+
+          </div>
+
+        </div>
+
+
+        <div class="nav-item">
+
+          <a
+            class="nav-link"
+            href="../industries/index.html"
+          >
+            صنایع
+            <span class="arrow">⌄</span>
+          </a>
+
+
+          <div class="dropdown">
+
+            <a href="../industries/index.html">
+              <strong>کاشی و سرامیک</strong>
+              <span>CERAMIC & TILE</span>
+            </a>
+
+            <a href="../industries/index.html">
+              <strong>تولید و کارخانه</strong>
+              <span>MANUFACTURING</span>
+            </a>
+
+            <a href="../industries/index.html">
+              <strong>صنایع فرایندی</strong>
+              <span>PROCESS INDUSTRIES</span>
+            </a>
+
+          </div>
+
+        </div>
+
+
+        <a
+          class="nav-link"
+          href="../about/index.html"
+        >
+          درباره XSYN
+        </a>
+
+      </div>
+
+
+      <div class="nav-actions">
+        <div class="member-widget" data-member-widget><a href="../auth-test/">ورود / عضویت</a></div>
+
+        <a
+          href="../search/index.html"
+          class="search-btn"
+          aria-label="جستجو"
+        >
+          ⌕
+        </a>
+
+
+        <a
+          href="../index.html#contact"
+          class="primary-btn nav-cta"
+        >
+          مسئله خود را مطرح کنید
+        </a>
+
+
+        <button
+          class="mobile-toggle"
+          id="mobileToggle"
+          aria-label="منو"
+        >
+          ☰
+        </button>
+
+      </div>
+
+    </nav>
+
+
+
+
+    <div
+      class="mobile-menu"
+      id="mobileMenu"
+    >
+      <div class="mobile-item">
+      
+        <a href="../index.html">
+          <span>
+            خانه
+          </span>
+        </a>
+      
+      </div>
+      <div class="mobile-item">
+
+        <a href="../solutions/index.html">
+          <span>راهکارها</span>
+          <span>⌄</span>
+        </a>
+
+
+        <div class="mobile-sub">
+
+          <a href="../solutions/index.html">
+            تحول دیجیتال
+          </a>
+
+          <a href="../solutions/index.html">
+            هوش مصنوعی و داده
+          </a>
+
+          <a href="../solutions/index.html">
+            داشبورد و عملکرد
+          </a>
+
+          <a href="../solutions/index.html">
+            ERP و سیستم‌های سازمانی
+          </a>
+
+          <a href="../solutions/index.html">
+            شبیه‌سازی و Digital Twin
+          </a>
+
+          <a href="../solutions/index.html">
+            اتصال‌پذیری صنعتی
+          </a>
+
+          <a href="../solutions/index.html">
+            سازمان و منابع انسانی
+          </a>
+
+        </div>
+
+      </div>
+
+
+      <div class="mobile-item">
+
+        <a href="../experts/index.html">
+          <span>متخصصین</span>
+          <span>⌄</span>
+        </a>
+
+
+        <div class="mobile-sub">
+
+          <a href="../experts/index.html">
+            شبکه متخصصین
+          </a>
+
+          <a href="../experts/index.html">
+            حوزه‌های تخصص
+          </a>
+
+          <a href="../experts/index.html">
+            عضویت در شبکه
+          </a>
+
+        </div>
+
+      </div>
+
+
+      <div class="mobile-item">
+
+        <a href="../knowledge/index.html">
+          <span>دانش</span>
+          <span>⌄</span>
+        </a>
+
+
+        <div class="mobile-sub">
+
+          <a href="../knowledge/index.html">
+            مقالات و بینش
+          </a>
+
+          <a href="../knowledge/index.html">
+            مطالعات موردی
+          </a>
+
+          <a href="../knowledge/index.html">
+            کتابخانه مسئله
+          </a>
+
+          <a href="../knowledge/index.html">
+            فناوری و کشف
+          </a>
+
+        </div>
+
+      </div>
+
+
+      <div class="mobile-item">
+
+        <a href="../industries/index.html">
+          <span>صنایع</span>
+          <span>⌄</span>
+        </a>
+
+
+        <div class="mobile-sub">
+
+          <a href="../industries/index.html">
+            کاشی و سرامیک
+          </a>
+
+          <a href="../industries/index.html">
+            تولید و کارخانه
+          </a>
+
+          <a href="../industries/index.html">
+            صنایع فرایندی
+          </a>
+
+        </div>
+
+      </div>
+
+
+      <div class="mobile-item">
+
+        <a href="../about/index.html">
+          <span>درباره XSYN</span>
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</header>
+
+
+<main>
+
+
+  <section class="hero">
+
+    <div class="container">
+
+      <div class="eyebrow">
+        XSYN · KNOWLEDGE
+      </div>
+
+
+      <h1>
+        جایی برای فهم فناوری،
+        صنعت و مسئله.
+      </h1>
+
+
+      <p>
+        دانش XSYN صرفاً مجموعه‌ای از مطالب فناوری نیست؛
+        بلکه تلاشی برای ارتباط دادن فناوری، صنعت، مسئله
+        و تجربه‌های واقعی برای تصمیم‌گیری بهتر است.
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <section class="knowledge-section">
+
+    <div class="container">
+
+      <div class="section-heading">
+
+        <h2>
+          حوزه‌های دانش
+        </h2>
+
+
+        <p>
+          از تحول دیجیتال و ERP تا هوش مصنوعی،
+          شبیه‌سازی و فناوری‌های صنعتی؛
+          موضوعات در این بخش بر اساس ارتباط آن‌ها
+          با مسائل واقعی سازمان‌ها شکل می‌گیرند.
+        </p>
+
+      </div>
+
+
+      <div class="knowledge-grid">
+
+
+        <article class="knowledge-card">
+
+          <div class="knowledge-number">
+            01 · DIGITAL TRANSFORMATION
+          </div>
+
+          <h3>
+            تحول دیجیتال
+          </h3>
+
+          <p>
+            نگاه سیستماتیک به دیجیتالی‌شدن فرایندها،
+            سازمان و مدل‌های کسب‌وکار.
+          </p>
+
+        </article>
+
+
+        <article class="knowledge-card">
+
+          <div class="knowledge-number">
+            02 · ERP & SYSTEMS
+          </div>
+
+          <h3>
+            ERP و سیستم‌های سازمانی
+          </h3>
+
+          <p>
+            معماری سیستم‌ها، یکپارچه‌سازی داده،
+            فرایندهای سازمانی و ابزارهای مدیریتی.
+          </p>
+
+        </article>
+
+
+        <article class="knowledge-card">
+
+          <div class="knowledge-number">
+            03 · SIMULATION
+          </div>
+
+          <h3>
+            شبیه‌سازی و Digital Twin
+          </h3>
+
+          <p>
+            مدل‌سازی، شبیه‌سازی و ساخت مدل‌های دیجیتال
+            برای فهم و بهبود سیستم‌های پیچیده.
+          </p>
+
+        </article>
+
+
+        <article class="knowledge-card">
+
+          <div class="knowledge-number">
+            04 · DATA & AI
+          </div>
+
+          <h3>
+            داده و هوش مصنوعی
+          </h3>
+
+          <p>
+            از داده و تحلیل تا AI و سیستم‌های تصمیم‌یار
+            برای تبدیل اطلاعات به بینش قابل استفاده.
+          </p>
+
+        </article>
+
+
+        <article class="knowledge-card">
+
+          <div class="knowledge-number">
+            05 · INDUSTRIAL TECHNOLOGY
+          </div>
+
+          <h3>
+            فناوری صنعتی
+          </h3>
+
+          <p>
+            فناوری‌هایی که مستقیماً با کارخانه،
+            تجهیزات، تولید و عملیات صنعتی ارتباط دارند.
+          </p>
+
+        </article>
+
+
+        <article class="knowledge-card">
+
+          <div class="knowledge-number">
+            06 · CASE & INSIGHT
+          </div>
+
+          <h3>
+            مطالعه موردی و بینش
+          </h3>
+
+          <p>
+            تجربه‌ها، مسئله‌ها و بینش‌هایی که می‌توانند
+            به تصمیم‌ها و پروژه‌های آینده کمک کنند.
+          </p>
+
+        </article>
+
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <section class="knowledge-principle">
+
+    <div class="container">
+
+      <div class="principle-box">
+
+        <div class="principle-content">
+
+          <div class="section-label">
+            KNOWLEDGE AS AN ENGINE
+          </div>
+
+
+          <h2>
+            دانش باید قابل اتصال باشد.
+          </h2>
+
+
+          <p>
+            در معماری بلندمدت XSYN، دانش از متخصصین،
+            پروژه‌ها، صنایع، فناوری‌ها و مسئله‌ها جدا نیست.
+            این ارتباط‌ها در آینده می‌توانند پایه‌ای برای
+            شکل‌گیری یک Knowledge Graph پویا باشند.
+          </p>
+
+        </div>
+
+
+        <div class="principle-line"></div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+</main>
+
+
+<footer>
+
+  <div class="container">
+
+    <a
+      class="footer-brand"
+      href="../index.html"
+      aria-label="XSYN"
+    >
+
+      <img
+        src="../assets/xsyn-logo.png"
+        alt="XSYN"
+      />
+
+    </a>
+
+
+    <div class="footer-meta">
+      TECHNOLOGY · SYNERGY · TRANSFORMATION
+    </div>
+
+  </div>
+
+</footer>
+
+
+<script src="../js/main.js"></script>
+
+</body>
+</html>
