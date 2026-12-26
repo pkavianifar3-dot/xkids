@@ -1,0 +1,13 @@
+{
+  "version": "1.0",
+  "sources": [
+    {
+      "id": "source:tehran-chamber-independent-report",
+      "type": "Source",
+      "source_type": "news_media",
+      "title_fa": "گزارش حرفه‌ای درباره نقش علی سنگینیان در اتاق تهران و بازار سرمایه",
+      "publisher": "چیلان آنلاین",
+      "url": "https://chilanonline.com/2016/06/29/5716/"
+    }
+  ]
+}

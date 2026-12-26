@@ -1,0 +1,35 @@
+{
+  "version": "1.0",
+  "sources": [
+    {
+      "id": "source:ecb-private-credit-stress-2026",
+      "type": "Source",
+      "source_type": "research",
+      "title_fa": "تنش در بازارهای جهانی اعتبار خصوصی و پیامدهای آن برای ثبات مالی منطقه یورو",
+      "title_en": "Stress in global private credit markets and its implications for euro area financial stability",
+      "publisher": "European Central Bank",
+      "publication_date": "2026",
+      "url": "https://www.ecb.europa.eu/press/financial-stability-publications/fsr/special/html/ecb.fsrart202605_04~3f2135af91.en.html"
+    },
+    {
+      "id": "source:ecb-private-markets-public-risk",
+      "type": "Source",
+      "source_type": "research",
+      "title_fa": "بازارهای خصوصی، ریسک عمومی؟ پیامدهای ثبات مالی منابع تأمین مالی جایگزین",
+      "title_en": "Private markets, public risk? Financial stability implications of alternative funding sources",
+      "publisher": "European Central Bank",
+      "publication_date": "2024",
+      "url": "https://www.ecb.europa.eu/press/financial-stability-publications/fsr/special/html/ecb.fsrart202405_03~bc23a48dbc.sl.html"
+    },
+    {
+      "id": "source:mckinsey-global-private-markets-report-2025",
+      "type": "Source",
+      "source_type": "research",
+      "title_fa": "گزارش بازارهای خصوصی جهانی ۲۰۲۵",
+      "title_en": "Global Private Markets Report 2025: Braced for shifting weather",
+      "publisher": "McKinsey & Company",
+      "publication_date": "2025-05-20",
+      "url": "https://www.mckinsey.com/industries/private-capital/our-insights/global-private-markets-report-2025"
+    }
+  ]
+}
